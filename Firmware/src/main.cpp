@@ -1,4 +1,4 @@
-// main.cpp: minimal 16-channel ADC scanner → MQTT
+// main.cpp: 16-channel ADC scanner → MQTT
 // ESP32 DevKit V1, Arduino framework, 74HC4067 + MCP6002 buffer
 
 #include <Arduino.h>

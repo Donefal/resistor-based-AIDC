@@ -1,0 +1,11 @@
+# MQTT
+paho-mqtt>=2.0.0
+
+# Database
+asyncpg>=0.29.0
+
+# Config
+python-dotenv>=1.0.0
+
+# Data validation
+pydantic>=2.0.0
