@@ -54,6 +54,18 @@ class PostgresDB:
         if not self._pool:
             raise RuntimeError("Not connected")
         async with self._pool.acquire() as conn:
+            # ranges table (reference data for Grafana)
+            await conn.execute("""
+                CREATE TABLE IF NOT EXISTS ranges (
+                    id          SMALLINT PRIMARY KEY CHECK (id BETWEEN 1 AND 16),
+                    id_label    VARCHAR(50) NOT NULL,
+                    analog_min  INTEGER NOT NULL CHECK (analog_min BETWEEN 0 AND 4095),
+                    analog_max  INTEGER NOT NULL CHECK (analog_max BETWEEN 0 AND 4095),
+                    CHECK (analog_min <= analog_max)
+                );
+            """)
+
+            # readings table (time-series data from ESP32)
             await conn.execute("""
                 CREATE TABLE IF NOT EXISTS readings (
                     id              BIGSERIAL PRIMARY KEY,
