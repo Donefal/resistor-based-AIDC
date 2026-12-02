@@ -1,0 +1,48 @@
+{
+  "criteriaSatisfied": [
+    {
+      "id": "criterion-1",
+      "status": "satisfied",
+      "evidence": "Created comprehensive HARDWARE_ANALYSIS_AND_FIX_PLAN.md (405 lines) covering all 4 requested tasks: (1) Explained why shared pull-down on MUX_COM fails (only affects selected channel, 15/16 time floating), (2) Determined MCP6002 is hurting (oscillation risk, no compensation cap, unnecessary for <10kΩ source impedance), ESP32 ADC1_CH4 works directly with WiFi, (3) Designed proper fix: per-channel 10k pull-downs on all 16 MUX_IN, verify Ch 0-4 hardware debug steps, remove MCP6002 with 4.7nF charge reservoir cap on ADC pin and increased settle time, (4) Provided specific BOM changes (remove 3 components, add 18 components) and ASCII wiring diagram for perfboard implementation."
+    },
+    {
+      "id": "criterion-2",
+      "status": "satisfied",
+      "evidence": "Report includes: changed-files list (HARDWARE_ANALYSIS_AND_FIX_PLAN.md), specific hardware action items (perfboard rework checklist), firmware changes (SETTLE_US=500, global attenuation, diagnostics), schematic fixes (label collision, component deletions/additions), validation checklist with 7 test criteria, residual risks table with mitigations, and BOM with exact part values/quantities/footprints."
+    }
+  ],
+  "changedFiles": [
+    "HARDWARE_ANALYSIS_AND_FIX_PLAN.md"
+  ],
+  "testsAddedOrUpdated": [],
+  "commandsRun": [
+    {
+      "command": "ls -la project directories and read main.cpp, schematic, FIX.md, teraterm.log",
+      "result": "passed",
+      "summary": "Analyzed firmware, schematic (KiCad), logs, and existing debug notes"
+    },
+    {
+      "command": "wc -l HARDWARE_ANALYSIS_AND_FIX_PLAN.md",
+      "result": "passed",
+      "summary": "Verified report created (405 lines, 22KB)"
+    }
+  ],
+  "validationOutput": [
+    "Report written to HARDWARE_ANALYSIS_AND_FIX_PLAN.md",
+    "Root cause confirmed: shared pull-down on MUX_COM only affects selected channel; 15 channels float → marching wave",
+    "MCP6002 removal recommended: no compensation cap → oscillation risk; ESP32 ADC1_CH4 supports direct drive with per-channel pull-downs + 4.7nF reservoir cap",
+    "BOM: Remove MCP6002, C1, R_ref; Add 16×10k pull-downs, 1×4.7nF C0G cap, populate R1-R16 with real values",
+    "Firmware: SETTLE_US 200→500, analogSetAttenuation(ADC_11db) global before WiFi, add diagnostics"
+  ],
+  "residualRisks": [
+    "Perfboard cold joints on 16 new pull-downs (mitigate: continuity test each)",
+    "Sensor resistor values unknown 'AOT*' (mitigate: measure before install)",
+    "ESP32 ADC nonlinearity at rails (mitigate: use 10k pull-down for mid-range operation)"
+  ],
+  "noStagedFiles": true,
+  "diffSummary": "Created new analysis report HARDWARE_ANALYSIS_AND_FIX_PLAN.md (no modifications to existing source files; task was analysis/planning only)",
+  "reviewFindings": [
+    "No blockers - analysis complete and ready for hardware rework implementation"
+  ],
+  "manualNotes": "Task was analysis/planning only - no firmware or schematic edits performed. The report provides complete action items for hardware rework, firmware updates, and schematic corrections. Existing modified files (Firmware/platformio.ini, Firmware/src/main.cpp) were pre-existing and not modified by this task."
+}
