@@ -10,16 +10,16 @@
 #include "secrets.h"
 
 // ---------------- pin map ----------------
-constexpr uint8_t PIN_S0  = 18;   // 74HC4067 S0
-constexpr uint8_t PIN_S1  = 19;   // 74HC4067 S1
-constexpr uint8_t PIN_S2  = 21;   // 74HC4067 S2
-constexpr uint8_t PIN_S3  = 22;   // 74HC4067 S3
+constexpr uint8_t PIN_S0  = 22;   // 74HC4067 S0
+constexpr uint8_t PIN_S1  = 21;   // 74HC4067 S1
+constexpr uint8_t PIN_S2  = 19;   // 74HC4067 S2
+constexpr uint8_t PIN_S3  = 18;   // 74HC4067 S3
 constexpr uint8_t PIN_ADC = 32;   // ADC1_CH4, buffered node
 
 // ---------------- measurement settings ----------------
 constexpr uint8_t  N_CH         = 16;
 constexpr uint16_t SAMPLES      = 8;        // averaged per channel
-constexpr uint16_t SETTLE_US    = 15000;    // µs after mux switch (15ms for 100nF C_adc)
+constexpr uint16_t SETTLE_US    = 500;    // µs after mux switch (15ms for 100nF C_adc)
 constexpr uint8_t  DISCARD      = 3;        // samples to discard after mux switch
 constexpr uint32_t SCAN_INTERVAL_MS = 1000; // 1 Hz
 constexpr uint16_t MQTT_BUFFER  = 512;      // PubSubClient buffer
