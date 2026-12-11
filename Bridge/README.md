@@ -9,6 +9,38 @@ cp .env.example .env
 pip install -r requirements.txt
 ```
 
+## Import CSV Data
+
+Import range definitions from a CSV file into the `ranges` table:
+
+```bash
+# Dry run (validate only, no database required)
+python csv_import.py --csv data.csv --dry-run
+
+# Import into database (requires .env with DB_DSN)
+python csv_import.py --csv data.csv
+
+# Custom batch size
+python csv_import.py --csv data.csv --batch-size 500
+
+# Verbose logging
+python csv_import.py --csv data.csv --log-level DEBUG
+```
+
+**CSV Format** (header required):
+```csv
+id_label,analog_min,analog_max
+CH0,0,100
+CH1,101,200
+...
+```
+
+Columns:
+- `id_label` (string, max 50 chars) — channel label (e.g., CH0, CH1)
+- `analog_min` (0-4095) — minimum analog value for this range
+- `analog_max` (0-4095) — maximum analog value for this range
+  - Must satisfy `analog_min <= analog_max`
+
 ## Database Schema
 
 | Table | Purpose |

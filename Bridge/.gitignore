@@ -25,3 +25,8 @@ env/
 .idea/
 *.swp
 *.swo
+
+# Uv thing
+pyproject.toml
+.python-version
+uv.lock
