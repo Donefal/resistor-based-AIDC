@@ -1,0 +1,14 @@
+[project]
+name = "graph"
+version = "0.1.0"
+description = "Graph generation for resistor-based AIDC analysis report"
+requires-python = ">=3.10"
+dependencies = [
+    "matplotlib>=3.8.0",
+    "seaborn>=0.13.0",
+    "pandas>=2.2.0",
+    "numpy>=1.26.0",
+]
+
+[tool.uv]
+dev-dependencies = []

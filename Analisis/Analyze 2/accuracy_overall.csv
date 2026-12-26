@@ -1,0 +1,4 @@
+metric,value
+total_readings,8912.0
+correct_readings,8373.0
+overall_accuracy_pct,93.95

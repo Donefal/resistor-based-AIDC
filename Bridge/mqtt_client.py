@@ -25,9 +25,11 @@ class MQTTBridge:
         self._connected = asyncio.Event()
         self._stop = asyncio.Event()
         self._reconnect_task: asyncio.Task | None = None
+        self._loop: asyncio.AbstractEventLoop | None = None
 
     async def start(self) -> None:
         """Start MQTT client and connect."""
+        self._loop = asyncio.get_running_loop()
         self._client = mqtt.Client(
             client_id=config.mqtt.client_id,
             callback_api_version=CallbackAPIVersion.VERSION2,
@@ -107,8 +109,13 @@ class MQTTBridge:
             payload = json.loads(msg.payload.decode())
             scan = ScanPayload.model_validate(payload)
             readings = payload_to_readings(scan)
-            # Schedule handler in event loop
-            asyncio.create_task(self._handler(readings))
+            # Schedule handler on main event loop (thread-safe)
+            if self._loop and self._loop.is_running():
+                self._loop.call_soon_threadsafe(
+                    asyncio.create_task, self._handler(readings)
+                )
+            else:
+                log.warning("No running event loop to schedule message handler")
         except json.JSONDecodeError as e:
             log.warning("Invalid JSON on %s: %s", msg.topic, e)
         except Exception as e:

@@ -1,0 +1,19 @@
+[project]
+name = "analisis"
+version = "0.1.0"
+description = "Reading accuracy analysis for resistor-based AIDC"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "asyncpg>=0.29.0",
+    "pandas>=2.2.0",
+    "numpy>=1.26.0",
+    "python-dotenv>=1.0.0",
+]
+
+[tool.uv]
+dev-dependencies = []
+
+# Don't try to build as package - just install deps
+[tool.hatch.build.targets.wheel]
+packages = []

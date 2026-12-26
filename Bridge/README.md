@@ -48,27 +48,6 @@ Columns:
 | `ranges` | Reference: 16 rows mapping `id` (1-16) → `id_label`, `analog_min`, `analog_max`. Read by Grafana for labeling. |
 | `readings` | Time-series: one row per channel per scan (16 rows/sec at 1 Hz). Written by bridge, read by Grafana. |
 
-## Seed / Manage Database (Terminal App)
-
-```bash
-# Seed both tables with mock data
-python seed.py all
-
-# Seed only ranges (16 mock entries)
-python seed.py ranges
-
-# Seed only readings (1000 mock points over 24h)
-python seed.py readings
-
-# Seed readings with custom count/time range
-python seed.py readings --count 5000 --hours 72
-
-# Show current ranges
-python seed.py show-ranges
-
-# Clear all data (keep schema)
-python seed.py clear --yes
-```
 
 ## Run Bridge
 
